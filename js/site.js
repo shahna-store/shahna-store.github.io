@@ -766,6 +766,132 @@
       reader.readAsDataURL(file);
     });
   }
+  /* ---------- حسابي: دخول / حساب جديد / تغيير كلمة السر / استرجاع ---------- */
+  function accPost(url, payload) {
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
+  }
+
+  var accForm = $('#accForm');
+  if (accForm) {
+    var accTabs = $$('.acc-tab');
+    var nameWrap = $('#accNameWrap');
+    var accErr = $('#accErr');
+    var accSubmit = $('#accSubmit');
+    var accPass = $('#accPass');
+    var accLabel = accSubmit ? accSubmit.innerHTML : 'دخول';
+    function accShow(msg) { if (!accErr) return; accErr.textContent = msg; accErr.hidden = false; }
+    function setAccMode(mode) {
+      accForm.setAttribute('data-mode', mode);
+      for (var i = 0; i < accTabs.length; i++) {
+        var on = accTabs[i].getAttribute('data-acc-tab') === mode;
+        accTabs[i].classList.toggle('is-active', on);
+        accTabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      if (nameWrap) nameWrap.hidden = mode !== 'new';
+      if (accPass) accPass.setAttribute('autocomplete', mode === 'new' ? 'new-password' : 'current-password');
+      if (accSubmit) accSubmit.innerHTML = mode === 'new' ? 'افتح حسابي' : accLabel;
+      if (accErr) accErr.hidden = true;
+    }
+    for (var t = 0; t < accTabs.length; t++) {
+      accTabs[t].addEventListener('click', function () { setAccMode(this.getAttribute('data-acc-tab')); });
+    }
+    accForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var mode = accForm.getAttribute('data-mode') || 'login';
+      var name = (nameWrap && !nameWrap.hidden && $('#accName')) ? ($('#accName').value || '').trim() : '';
+      var phone = ($('#accPhone').value || '').trim();
+      var pass = ($('#accPass').value || '');
+      if (mode === 'new' && name.length < 2) { accShow('اكتب اسمك.'); return; }
+      if (phone.replace(/\D/g, '').length < 10) { accShow('اكتب رقم موبايل صحيح.'); return; }
+      if (pass.length < 6) { accShow('كلمة السر لازم ٦ حروف أو أرقام على الأقل.'); return; }
+      accErr.hidden = true;
+      accSubmit.disabled = true;
+      accSubmit.textContent = mode === 'new' ? 'بنفتح الحساب…' : 'بندخل…';
+      accPost(mode === 'new' ? '/api/auth/register' : '/api/auth/login', { name: name, phone: phone, password: pass })
+        .then(function (res) {
+          if (res.ok && res.j && res.j.ok) { location.href = '/account'; return; }
+          accShow((res.j && res.j.error) || 'ما قدرناش نكمل. جرّب تاني.');
+          accSubmit.disabled = false;
+          accSubmit.innerHTML = mode === 'new' ? 'افتح حسابي' : accLabel;
+        })
+        .catch(function () {
+          accShow('في مشكلة في الاتصال. جرّب تاني.');
+          accSubmit.disabled = false;
+          accSubmit.innerHTML = mode === 'new' ? 'افتح حسابي' : accLabel;
+        });
+    });
+  }
+
+  var accReset = $('#accResetForm');
+  if (accReset) {
+    var rMsg = $('#accResetMsg'), rErr = $('#accResetErr'), rBtn = $('#accResetBtn');
+    accReset.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var phone = ($('#accResetPhone').value || '').trim();
+      if (phone.replace(/\D/g, '').length < 10) { rErr.textContent = 'اكتب رقم موبايل صحيح.'; rErr.hidden = false; return; }
+      rErr.hidden = true;
+      rBtn.disabled = true;
+      var lab = rBtn.textContent;
+      rBtn.textContent = 'بنبعت…';
+      accPost('/api/auth/reset', { phone: phone })
+        .then(function (res) {
+          rBtn.disabled = false;
+          rBtn.textContent = lab;
+          if (res.ok && res.j && res.j.ok) {
+            accReset.hidden = true;
+            rMsg.textContent = res.j.message || 'طلبك وصلنا.';
+            rMsg.hidden = false;
+            return;
+          }
+          rErr.textContent = (res.j && res.j.error) || 'ما قدرناش نبعت الطلب. جرّب تاني.';
+          rErr.hidden = false;
+        })
+        .catch(function () {
+          rBtn.disabled = false;
+          rBtn.textContent = lab;
+          rErr.textContent = 'في مشكلة في الاتصال. جرّب تاني.';
+          rErr.hidden = false;
+        });
+    });
+  }
+
+  var accChange = $('#accChangeForm');
+  if (accChange) {
+    var cErr = $('#accChangeErr'), cMsg = $('#accChangeMsg'), cBtn = $('#accChangeBtn');
+    accChange.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var cur = ($('#accCurPass').value || '');
+      var nw = ($('#accNewPass').value || '');
+      var nw2 = ($('#accNewPass2').value || '');
+      if (!cur) { cErr.textContent = 'اكتب كلمة السر الحالية.'; cErr.hidden = false; return; }
+      if (nw.length < 6) { cErr.textContent = 'كلمة السر الجديدة لازم ٦ حروف أو أرقام على الأقل.'; cErr.hidden = false; return; }
+      if (nw !== nw2) { cErr.textContent = 'الجديدة والتأكيد مش زي بعض.'; cErr.hidden = false; return; }
+      cErr.hidden = true;
+      cBtn.disabled = true;
+      accPost('/api/auth/password', { current: cur, next: nw })
+        .then(function (res) {
+          cBtn.disabled = false;
+          if (res.ok && res.j && res.j.ok) {
+            accChange.hidden = true;
+            cMsg.textContent = 'تم تغيير كلمة السر. الدخول بقى بيها من دلوقتي.';
+            cMsg.hidden = false;
+            return;
+          }
+          cErr.textContent = (res.j && res.j.error) || 'ما اتغيّرتش. جرّب تاني.';
+          cErr.hidden = false;
+        })
+        .catch(function () {
+          cBtn.disabled = false;
+          cErr.textContent = 'في مشكلة في الاتصال. جرّب تاني.';
+          cErr.hidden = false;
+        });
+    });
+  }
+
 })();
 
 /* ---------- بحث الأسئلة الشائعة ---------- */
@@ -821,9 +947,14 @@
     err.textContent = msg;
     err.hidden = false;
   }
+  var mailReady = cf.getAttribute('data-mail-ready') !== '0';
   cf.addEventListener('submit', function (e) {
     e.preventDefault();
     if (err) err.hidden = true;
+    if (!mailReady) {
+      show('الإرسال من الفورم مقفول دلوقتي. ابعت على support@getshahna.com وهنرد عليك.');
+      return;
+    }
     var email = (document.getElementById('cfEmail').value || '').trim();
     var message = (document.getElementById('cfMsg').value || '').trim();
     var order = (document.getElementById('cfOrder').value || '').trim();
@@ -839,7 +970,7 @@
       .then(function (res) {
         if (res.ok && res.j && res.j.ok) {
           cf.innerHTML = '<div class="ok-box"><b>وصلتنا رسالتك ✅</b><p class="muted small">هنرد على ' +
-            email.replace(/[<>&]/g, '') + ' في مواعيد العمل. لو مستعجل، افتح الشات في الموقع.</p></div>';
+            email.replace(/[<>&]/g, '') + ' من بريد خدمة العملاء على طول — الدعم شغال ٢٤ ساعة. ولو مستعجل، واتساب المتجر أسرع طريق.</p></div>';
           return;
         }
         show((res.j && res.j.error) || 'الإرسال ما نجحش. جرّب تاني.');
@@ -852,4 +983,5 @@
         btn.textContent = 'ابعت الرسالة';
       });
   });
+
 })();

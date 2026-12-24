@@ -163,7 +163,7 @@
 
   function setTab(next) {
     tab = next;
-    Array.prototype.forEach.call(document.querySelectorAll('.chat-tab'), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll('.sup-card[data-tab]'), function (b) {
       b.classList.toggle('is-active', b.getAttribute('data-tab') === next);
     });
     body.innerHTML = '';
@@ -187,6 +187,42 @@
   function close() { panel.hidden = true; stopPoll(); }
 
   $('#chatFab').addEventListener('click', function () { open('support'); });
+
+  /* الزر ما يغطيش سعر ولا زرار: بنبص على اللي تحت الزر فعلاً، لو محتوى كارت بنخفيه */
+  function overlapsContent() {
+    var r = fab.getBoundingClientRect();
+    var pts = [
+      [r.left + r.width / 2, r.top + r.height / 2],
+      [r.left + 4, r.top + 4],
+      [r.right - 4, r.bottom - 4],
+      [r.left + r.width / 2, r.bottom - 3]
+    ];
+    for (var i = 0; i < pts.length; i++) {
+      var el = document.elementFromPoint(pts[i][0], pts[i][1]);
+      if (!el || el === fab || fab.contains(el)) continue;
+      if (el.closest('a,button,img,svg,input,label,select,textarea,b,small,em,strong,span,li,p,h1,h2,h3,h4,[class*=card],[class*=tile],[class*=row],[class*=item],[class*=pkg]')) return true;
+    }
+    return false;
+  }
+  var fadeTimer = null;
+  function syncFab() {
+    fab.classList.toggle('is-fading', overlapsContent());
+  }
+  window.addEventListener('scroll', function () {
+    if (fadeTimer) clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(syncFab, 120);
+  }, { passive: true });
+  window.addEventListener('resize', function () { setTimeout(syncFab, 150); }, { passive: true });
+  /* الفحص بيشتغل على أول رسمة، وبعد ما الصور تحمّل، وبعد أي رندر جديد */
+  syncFab();
+  setTimeout(syncFab, 250);
+  setTimeout(syncFab, 900);
+  setTimeout(syncFab, 1800);
+  if (document.readyState !== 'complete') window.addEventListener('load', syncFab);
+  if (window.MutationObserver) {
+    new MutationObserver(function () { setTimeout(syncFab, 60); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
   $('#chatClose').addEventListener('click', close);
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-open-chat]');
@@ -194,9 +230,19 @@
     e.preventDefault();
     open(t.getAttribute('data-open-chat') || 'support');
   });
-  Array.prototype.forEach.call(document.querySelectorAll('.chat-tab'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('.sup-card[data-tab]'), function (b) {
     b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
   });
+
+  /* كارت واتساب: بيفتح المحادثة لو الرقم متظبّط، ولو لأ بيقول الحقيقة */
+  var waCard = document.getElementById('waCard');
+  if (waCard) {
+    waCard.addEventListener('click', function () {
+      var href = waHref();
+      if (href) { window.open(href, '_blank', 'noopener'); return; }
+      setStateLine('رقم واتساب المتجر لسه مش متظبّط، فالكارت ده مقفول لحد ما يتظبّط.', true);
+    });
+  }
 
   /* ---------- support bridge ---------- */
   function renderServer(list) {

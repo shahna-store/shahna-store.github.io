@@ -1845,3 +1845,125 @@ body.drawer-open{overflow:hidden}
 /* قسم المواقع: مسافة تحت آخر صف عشان زر الشات ما يقصّوش، والكوبيرايت يبقى فاصل واضح */
 .foot-bottom{padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:0}
 .fb-list{padding-bottom:52px}
+/* ---------- علامة إنستاباي الرسمية على شريحة غامقة ---------- */
+.pay-mark-insta{width:auto;min-width:54px;padding:3px 7px;background:#0B1020;border:1px solid rgba(255,255,255,.14)}
+.pay-mark-insta img{display:block;height:11px;width:auto}
+.pt-logo-dark{display:grid;place-items:center;padding:4px 8px;border-radius:9px;background:#0B1020;border:1px solid rgba(255,255,255,.12)}
+.pt-logo-dark img{display:block;height:13px;width:auto}
+/* ---------- أيقونة اللعبة وسط الكارت + زر الشات بعيد عن الأسعار ---------- */
+.tile-art .tile-mark{margin-bottom:0}
+.tile-mark .store-ic{width:54px;height:54px;border-radius:14px;object-fit:cover}
+.chat-fab{bottom:calc(64px + 22px + env(safe-area-inset-bottom))}
+.app-grid{padding-bottom:64px}
+/* بلاطة الاسم العربي للي ملوش علامة رسمية */
+.brand-plate b{font-size:10.5px;line-height:1.2}
+.app-tile-art .store-ic{width:44px;height:44px;border-radius:12px}
+.app-tile-art .brand-plate{width:44px;height:44px;border-radius:12px}
+.tile-mark{width:54px;height:54px;margin-bottom:0;display:grid;place-items:center;overflow:hidden}
+.tile-mark .store-ic,.tile-mark .brand-plate,.tile-mark .brand-box,.tile-mark .brand-img{width:100%!important;height:100%!important;border-radius:14px}
+.tile-art .tile-mark{position:absolute;inset:0;display:grid;place-items:center;margin:0;width:auto;height:auto}
+.tile-art .tile-mark .store-ic,.tile-art .tile-mark .brand-plate{width:54px!important;height:54px!important}
+/* العلامة مرفوعة 6px فوق شريط اسم الباكدج عشان الشيب ما يغطيهاش */
+.tile-art .tile-mark{inset:0 0 6px 0}
+.wallet-row{align-items:center;gap:10px}
+.wallet-row .pt-logo{flex:0 0 auto}
+.sum-row.gift b{display:inline-flex;align-items:center;gap:6px}
+.sum-row.gift .cur{vertical-align:-2px}
+/* الشريط: ٤ أقسام ظاهرين كاملين على ٣٩٠ بكسل — الاسم بيلفّ سطرين بدل ما يتقطع */
+.catstrip{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:8px 10px 10px}
+.cs-item{height:44px;padding:0 4px;gap:5px}
+.cs-mark{width:18px;height:18px;border-radius:5px}
+.cs-label{font-size:10.5px;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip;text-align:center;max-width:100%}
+.cs-item{height:48px}
+.cs-label{font-size:10.5px;line-height:1.2;padding:1px 0}
+/* خمسة أقسام بكلماتها الكاملة: الشريط بيتزحلق أفقيًا بدل ما الأسماء تتقطع */
+.catstrip{display:flex;gap:6px;padding:8px 10px 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.catstrip::-webkit-scrollbar{display:none}
+.cs-item{flex:0 0 auto;height:46px;padding:0 10px;gap:6px}
+.cs-label{font-size:11px;white-space:nowrap;overflow:visible;text-overflow:clip}
+.cs-img{width:16px;height:16px;border-radius:4px;object-fit:contain;display:block}
+/* نفس معالجة أيقونات الألعاب على كروت التطبيقات: مربّع ٥٤، نفس نصف القطر، نفس الحشو */
+.tile-art .brand-img{width:54px!important;height:54px!important;padding:7px;object-fit:contain;background:#fff;border-radius:14px;box-sizing:border-box}
+.tile-art .brand-img{background:#fff!important}
+/* الفراغ الميت قبل الفوتر: السبيسر ١٠٤px كان بيقع قبل الفوتر مش قبل الشريط السفلي */
+.load-more + .spacer{height:12px}
+.gc-ic{width:30px;height:30px;border-radius:8px;display:block;object-fit:contain;background:#fff;padding:3px;box-sizing:border-box}
+/* السبيسر على الموبايل: مساحة الفوتر نفسها بتعدّي الشريط السفلي، فالفراغ الزايد بيتشال */
+@media(max-width:819px){.spacer{height:14px}}
+/* الفوتر: مواقعنا فوق شريط الحقوق، وحشو سفلي يساوي الشريط السفلي بالظبط */
+@media(max-width:819px){.footer{padding-bottom:calc(64px + env(safe-area-inset-bottom))}}
+/* آخر فراغ ميت: قائمة المواقع كان ليها حشو سفلي ٥٢px */
+.fb-list{padding-bottom:6px}
+/* زر الشات: أصغر وملزوق في الكورنر، وبيختفي أثناء السكرول عشان ما يغطيش سعر ولا زرار */
+.chat-fab{width:38px;height:38px;bottom:72px;inset-inline-start:10px;opacity:.94}
+.chat-fab .ico{width:18px;height:18px}
+.chat-fab.is-fading{opacity:0;pointer-events:none}
+@media(max-width:819px){.chat-fab{bottom:70px}}
+/* كروت الدعم التلاتة: خدمة عملاء شحنة / مساعدك شحنة / واتساب شحنة */
+.sup-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:11px 10px 10px;border-bottom:1px solid var(--line)}
+.sup-card{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 5px 8px;border-radius:14px;border:1px solid var(--line);background:var(--w-03);color:var(--white);text-align:center;cursor:pointer}
+.sup-card.is-active{border-color:var(--p-35);background:var(--p-22)}
+.sup-card b{font-size:11px;font-weight:800;line-height:1.2}
+.sup-card small{font-size:9px;color:var(--muted);line-height:1.25}
+.sup-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:11px}
+.sup-ic .ico{width:19px;height:19px}
+.sup-ic-human{background:rgba(124,92,255,.20);color:#b9a7ff}
+.sup-ic-bot{background:rgba(255,196,64,.16);color:#ffc94a}
+.sup-ic-wa{background:rgba(37,211,102,.16);color:#25d366}
+/* البانر بيطول مع نصه — مفيش ارتفاع ثابت يقصّ سطر عربي */
+.banner{height:auto;min-height:0;overflow:visible}
+.banner span{min-width:0;overflow-wrap:anywhere}
+
+/* ---------- حسابي ---------- */
+.btn-sm{padding:9px 14px;font-size:12.5px;border-radius:12px;width:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-sm .ico{width:15px;height:15px}
+.acc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--w-05);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.acc-tab{appearance:none;background:transparent;border:1px solid transparent;color:var(--muted);font-family:inherit;font-weight:800;font-size:13px;padding:9px 6px;border-radius:11px;cursor:pointer}
+.acc-tab.is-active{background:var(--p-14);border-color:var(--p-35);color:var(--white)}
+.acc-field{margin-bottom:12px}
+.acc-field .input{width:100%}
+.acc-form .btn-block{margin-top:4px}
+.acc-alt{margin:12px 0 0;text-align:center;font-size:12.5px}
+.acc-alt a{color:var(--cyan);text-decoration:none;font-weight:700}
+.acc-guest .card-t{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.acc-guest .btn{margin-top:12px}
+.acc-ok{background:var(--g-12);border:1px solid rgba(143,227,176,.35);color:var(--green);border-radius:12px;padding:10px 12px;font-size:12.5px;margin-top:12px;line-height:1.75}
+.acc-hero{display:flex;align-items:center;gap:12px}
+.acc-avatar{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:18px;color:#2A1A05;background:linear-gradient(135deg,var(--gold),var(--gold-2));flex:0 0 auto}
+.acc-hero-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.acc-hero-txt b{font-size:15px}
+.acc-hero-txt small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.acc-hero .pill{flex:0 0 auto}
+.acc-list{display:flex;flex-direction:column;gap:10px}
+.acc-ord{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--w-05)}
+.acc-ord-a{display:flex;align-items:center;gap:10px;padding:12px;text-decoration:none;color:inherit}
+.acc-ord-art{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--p-14);border:1px solid var(--line);flex:0 0 auto;color:var(--white)}
+.acc-ord-art .ico{width:18px;height:18px}
+.acc-ord-art .cur{width:18px;height:18px}
+.acc-ord-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.acc-ord-txt b{font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+.acc-ord-txt small{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.acc-ord-end{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.acc-amt{font-weight:800;font-size:13.5px;color:var(--white);white-space:nowrap;font-style:normal}
+.acc-amt::before,.acc-amt *::before{content:none}
+.acc-ord-end .status{margin-top:0;font-size:10.5px;padding:3px 9px;white-space:nowrap}
+.acc-ord-acts{display:flex;gap:8px;padding:0 12px 12px}
+.acc-ord-acts .btn{flex:1}
+.acc-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 4px 4px;text-align:center}
+.acc-empty-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--p-14);border:1px solid var(--line);color:var(--white)}
+.acc-links{display:flex;flex-direction:column;gap:2px;padding:6px}
+.acc-link{display:flex;align-items:center;gap:10px;padding:12px 10px;text-decoration:none;color:var(--white);font-size:13px;font-weight:700;border-radius:12px}
+.acc-link span{flex:1}
+.acc-link .ico:first-child{color:var(--cyan)}
+.acc-link .ico:last-child{color:var(--muted);width:16px;height:16px}
+.acc-signout form{margin:0}
+@media (max-width:360px){
+  .acc-ord-end em{font-size:12.5px}
+  .acc-ord-acts{flex-direction:column}
+}
+
+.acc-ord-when{opacity:.85}
+
+.ad-inline-form{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+.ad-inline-form .ad-input{flex:1;min-width:120px}
+.ad-inline-form .ad-btn{flex:0 0 auto}
