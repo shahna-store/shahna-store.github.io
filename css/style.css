@@ -1799,3 +1799,8 @@ body.drawer-open{overflow:hidden}
 .post-table tbody tr:nth-child(odd){background:rgba(255,255,255,.028)}
 .post-table td b{font-size:13.5px;color:#fff}
 .post-table th{padding-top:2px}
+/* ---------- نتايج البحث في الرئيسية ---------- */
+.sres{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}
+.sres-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--card);text-decoration:none}
+.sres-row b{font-size:13.5px;color:var(--white)}
+.sres-row small{font-size:11px;color:var(--dim)}

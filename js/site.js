@@ -34,6 +34,12 @@
 
   var search = $('#siteSearch');
   if (search) {
+    var idx = null;
+    try {
+      var pd = document.getElementById('page-data');
+      if (pd) idx = (JSON.parse(pd.textContent || '{}') || {}).idx || null;
+    } catch (e) { idx = null; }
+    var resEl = document.getElementById('homeResults');
     search.addEventListener('input', function () {
       var q = search.value.trim().toLowerCase();
       var cards = $$('[data-search]');
@@ -43,8 +49,24 @@
         c.style.display = hit ? '' : 'none';
         if (hit) shown++;
       });
+      var hits = 0;
+      if (resEl && idx) {
+        if (!q) {
+          resEl.hidden = true;
+          resEl.innerHTML = '';
+        } else {
+          var found = idx.filter(function (it) {
+            return ((it.n || '') + ' ' + (it.w || '') + ' ' + (it.a || '')).toLowerCase().indexOf(q) > -1;
+          }).slice(0, 12);
+          hits = found.length;
+          resEl.innerHTML = found.map(function (it) {
+            return '<a class="sres-row" href="' + it.h + '"><b>' + it.n + '</b><small>' + (it.c || '') + '</small></a>';
+          }).join('');
+          resEl.hidden = hits === 0;
+        }
+      }
       var empty = $('#searchEmpty');
-      if (empty) empty.hidden = shown > 0;
+      if (empty) empty.hidden = (shown > 0 || hits > 0);
     });
   }
 
