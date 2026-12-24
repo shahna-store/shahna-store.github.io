@@ -17,7 +17,10 @@
   var tab = 'support';
   var lastId = 0;
   var pollTimer = null;
+  var statusTimer = null;
   var greeted = false;
+  var status = null;      /* آخر حالة وصلت من السيرفر */
+  var statusFailed = false;
 
   function el(cls, html) { var d = document.createElement('div'); d.className = cls; if (html != null) d.innerHTML = html; return d; }
   function scrollDown() { body.scrollTop = body.scrollHeight; }
@@ -37,10 +40,98 @@
     return m;
   }
 
+  /* ---------- الحالة الحقيقية: النقطة والكلام بيتبعوا الرد، مش العكس ---------- */
+  function dot(live) {
+    var d = $('#fabDot');
+    if (!d) return;
+    d.classList.toggle('is-live', Boolean(live));
+    d.classList.toggle('is-off', !live);
+    fab.setAttribute('title', live ? 'المساعد شغال دلوقتي' : 'الشات مش متاح دلوقتي');
+  }
+
+  function setStateLine(text, warn) {
+    var box = $('#chatState');
+    if (!box) return;
+    if (!text) { box.hidden = true; box.textContent = ''; return; }
+    box.hidden = false;
+    box.textContent = text;
+    box.classList.toggle('is-warn', Boolean(warn));
+  }
+
+  function supportReady() {
+    return Boolean(status && status.telegram && status.telegram.connected);
+  }
+
+  function paint() {
+    var sub = $('#chatSub');
+    var live = Boolean(status && status.ok) && !statusFailed;
+    dot(live && tab === 'assistant');
+    sub.classList.toggle('is-live', live && tab === 'assistant');
+    sub.classList.toggle('is-off', !(live && tab === 'assistant'));
+
+    if (statusFailed) {
+      sub.textContent = 'الشات مش متاح دلوقتي';
+      setStateLine('مش قادرين نوصل للشات دلوقتي. جرّب تحديث الصفحة بعد شوية.', true);
+      input.disabled = true;
+      return;
+    }
+    if (!status) { sub.textContent = 'بنجهّز حالة الشات…'; return; }
+
+    if (tab === 'assistant') {
+      sub.textContent = status.assistant.label;
+      setStateLine('', false);
+      input.disabled = false;
+      input.placeholder = 'اسأل عن سعر لعبة أو تطبيق…';
+    } else {
+      sub.textContent = status.human.label;
+      if (supportReady()) {
+        setStateLine(status.telegram.label, false);
+        input.disabled = false;
+        input.placeholder = 'اكتب رسالتك…';
+      } else {
+        setStateLine(status.telegram.label, true);
+        input.disabled = true;
+        input.placeholder = 'الشات البشري مش متصل دلوقتي';
+      }
+    }
+  }
+
+  function loadStatus() {
+    return fetch('/api/chat/status', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) throw new Error('bad');
+        status = j; statusFailed = false;
+        paint();
+      })
+      .catch(function () {
+        /* فشل الاتصال: النقطة بترجع رمادي على طول، مش بتفضل خضرا */
+        status = null; statusFailed = true;
+        paint();
+      });
+  }
+
+  function startStatus() {
+    if (statusTimer) return;
+    statusTimer = setInterval(loadStatus, 60000);
+  }
+
   function greeting() {
     if (greeted) return;
     greeted = true;
-    addMsg('bot', 'أهلاً بيك في شحنة 👋\nاكتب رسالتك هنا وفريق الدعم هيرد عليك في نفس الشات ده. لو مستعجل على سعر، جرّب تاب «المساعد الذكي».');
+    var lines = ['أهلاً بيك في شحنة 👋'];
+    if (statusFailed) {
+      lines.push('مش قادرين نوصل للشات دلوقتي. جرّب تحديث الصفحة بعد شوية.');
+    } else if (!status) {
+      lines.push('بنجهّز حالة الشات…');
+    } else if (supportReady()) {
+      lines.push('اكتب رسالتك هنا وهتوصل لفريق المتجر في نفس الشات.');
+      lines.push(status.human.label);
+    } else {
+      lines.push('الشات البشري مش متصل دلوقتي — التفاصيل فوق في الشريط.');
+    }
+    lines.push('ولو مستعجل على سعر، تاب «المساعد الذكي» بيرد على طول.');
+    addMsg('bot', lines.join('\n'));
   }
 
   function setTab(next) {
@@ -48,27 +139,25 @@
     Array.prototype.forEach.call(document.querySelectorAll('.chat-tab'), function (b) {
       b.classList.toggle('is-active', b.getAttribute('data-tab') === next);
     });
-    $('#chatSub').textContent = next === 'support' ? 'بنرد عليك هنا في الموقع' : 'بيرد من الكتالوج والأسئلة الشائعة';
-    input.placeholder = next === 'support' ? 'اكتب رسالتك…' : 'اسأل عن سعر لعبة أو تطبيق…';
     body.innerHTML = '';
+    paint();
     if (next === 'support') {
       greeting();
       loadMessages(true);
       startPoll();
+      if (!status && !statusFailed) loadStatus().then(greeting);
     } else {
       stopPoll();
-      addMsg('bot', 'أنا المساعد الذكي. أقدر أقولك أسعار الألعاب والتطبيقات من الكتالوج، وسعر التحويل، وخطوات الشحن وطرق الدفع.\nمش هخمّن سعر مش موجود في الكتالوج.');
+      addMsg('bot', 'أنا المساعد الذكي. أقدر أقولك أسعار الألعاب والتطبيقات من الكتالوج، وسعر التحويل، وخطوات الشحن وطرق الدفع، وأقولك حالة طلبك لو معاك رقمه وآخر ٤ أرقام من موبايلك.\nمش هخمّن سعر أو حالة مش موجودة في المتجر.');
     }
-    scrollDown();
   }
 
   function open(which) {
     panel.hidden = false;
-    fab.hidden = true;
-    setTab(which || 'support');
-    setTimeout(function () { input.focus(); }, 80);
+    startStatus();
+    loadStatus().then(function () { setTab(which || 'support'); });
   }
-  function close() { panel.hidden = true; fab.hidden = false; stopPoll(); }
+  function close() { panel.hidden = true; stopPoll(); }
 
   $('#chatFab').addEventListener('click', function () { open('support'); });
   $('#chatClose').addEventListener('click', close);
@@ -107,10 +196,15 @@
   function stopPoll() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
 
   function sendSupport(text) {
+    if (!supportReady()) {
+      addMsg('bot', (status && status.telegram && status.telegram.label) || 'الشات البشري مش متصل دلوقتي.');
+      return;
+    }
     addMsg('me', text, null, '');
+    var hp = $('#chatHp');
     fetch('/api/support/message', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sessionId: sid, text: text })
+      body: JSON.stringify({ sessionId: sid, text: text, hp: hp ? hp.value : '' })
     }).then(function (r) { return r.json(); })
       .then(function (j) {
         if (j && j.message) { lastId = Math.max(lastId, j.message.id); }
@@ -138,15 +232,23 @@
     e.preventDefault();
     var text = (input.value || '').trim();
     if (!text) return;
+    if (tab === 'support' && !supportReady()) {
+      addMsg('bot', (status && status.telegram && status.telegram.label) || 'الشات البشري مش متصل دلوقتي.');
+      return;
+    }
     input.value = '';
     if (tab === 'support') sendSupport(text); else sendAssistant(text);
   });
+
+  /* الحالة بتتحدّث أول ما الصفحة تفتح، عشان النقطة تبقى حقيقية من غير ما يفتح الشات */
+  loadStatus();
+  startStatus();
 
   /* auto-open via ?chat=support|assistant (useful for previews) */
   var qp = new URLSearchParams(location.search).get('chat');
   if (qp === 'support' || qp === 'assistant') open(qp);
   if (qp === 'assistant') {
     var pre = new URLSearchParams(location.search).get('q');
-    setTimeout(function () { sendAssistant(pre || 'بكام ٦٦٠ UC في ببجي؟'); }, 250);
+    setTimeout(function () { sendAssistant(pre || 'بكام ٦٦٠ UC في ببجي؟'); }, 600);
   }
 })();

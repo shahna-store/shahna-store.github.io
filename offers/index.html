@@ -230,7 +230,7 @@
     </div>
     <div class="foot-col">
       <b class="foot-title">المتجر</b>
-      <div class="foot-links"><a href="/offers">العروض</a><a href="/blog">المدونة</a><a href="/faq">الأسئلة الشائعة</a><a href="/about">من نحن</a><a href="/contact">تواصل معنا</a><a href="#">الإدارة</a></div>
+      <div class="foot-links"><a href="/offers">العروض</a><a href="/blog">المدونة</a><a href="/faq">الأسئلة الشائعة</a><a href="/about">من نحن</a><a href="/contact">تواصل معنا</a></div>
     </div>
   </div>
   <div class="wrap foot-bottom">
@@ -241,21 +241,25 @@
 <nav class="bottomnav"><a href="/" class="bn-item "><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg><span>الرئيسية</span></a><a href="/orders" class="bn-item "><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16l-7-3-7 3V4Z"/><path d="M9 9h6M9 13h4"/></svg><span>طلباتي</span></a><a href="/codes" class="bn-item "><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 5.5H6.5A2.5 2.5 0 0 0 4 8v8.5"/></svg><span>الأكواد</span></a><a href="/account" class="bn-item "><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/></svg><span>حسابي</span></a></nav>
 
 <div class="chat" id="chat" hidden>
+  <div class="chat-panel" role="dialog" aria-label="شات شحنة">
   <div class="chat-head">
-    <div class="chat-title"><b>خدمة شحنة</b><small id="chatSub">بنرد عليك هنا في الموقع</small></div>
+    <div class="chat-title"><b>خدمة شحنة</b><small id="chatSub">بنجهّز حالة الشات…</small></div>
     <button class="icon-btn" id="chatClose" aria-label="إغلاق">✕</button>
   </div>
   <div class="chat-tabs">
     <button class="chat-tab is-active" data-tab="support">خدمة العملاء</button>
     <button class="chat-tab" data-tab="assistant">المساعد الذكي</button>
   </div>
+  <div class="chat-state" id="chatState" hidden></div>
   <div class="chat-body" id="chatBody"></div>
   <form class="chat-form" id="chatForm" autocomplete="off">
     <input id="chatInput" placeholder="اكتب رسالتك…" aria-label="رسالتك">
+    <input type="text" name="hp" id="chatHp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="send-btn" type="submit" aria-label="إرسال"><span>➤</span></button>
   </form>
+  </div>
 </div>
-<button class="chat-fab" id="chatFab" data-open-chat="support" aria-label="خدمة العملاء"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 1 1-3.2-6.4L21 4l-1 4.2A8 8 0 0 1 21 12Z"/></svg><span class="fab-dot"></span></button>
+<button class="chat-fab" id="chatFab" data-open-chat="support" aria-label="خدمة العملاء"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 1 1-3.2-6.4L21 4l-1 4.2A8 8 0 0 1 21 12Z"/></svg><span class="fab-dot is-off" id="fabDot"></span></button>
 
 <div class="modal" id="orderModal" hidden>
   <div class="modal-card">
