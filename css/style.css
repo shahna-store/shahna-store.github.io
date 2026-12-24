@@ -47,7 +47,7 @@ body{
   color:var(--txt);
   font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
   font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;
-  padding-bottom:150px;overflow-x:hidden;
+  padding-bottom:80px;overflow-x:hidden;
 }
 h1,h2,h3,h4{font-family:'Cairo',sans-serif;font-weight:800;margin:0;line-height:1.35}
 h1{font-size:26px}
@@ -1804,3 +1804,37 @@ body.drawer-open{overflow:hidden}
 .sres-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--card);text-decoration:none}
 .sres-row b{font-size:13.5px;color:var(--white)}
 .sres-row small{font-size:11px;color:var(--dim)}
+/* ---------- عملة الخدمة وشعار الهدية ---------- */
+.pkg-amount{display:inline-flex;align-items:center;gap:5px;justify-content:center}
+.cur{display:block;flex:0 0 auto}
+.gift-emb{display:none;position:absolute;top:8px;inset-inline-end:8px;align-items:center;gap:4px;padding:3px 7px 3px 5px;border-radius:999px;background:linear-gradient(135deg,#FDE68A,#F59E0B);color:#0B1020;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:2}
+.pkg.is-active .gift-emb{display:inline-flex}
+.ge-frame{display:grid;place-items:center;min-width:26px;height:20px;padding:0 5px;border-radius:6px;background:rgba(11,16,32,.12);box-shadow:inset 0 0 0 1px rgba(11,16,32,.4),inset 0 0 0 3px rgba(255,248,220,.55)}
+.ge-frame b{font-size:11.5px;font-weight:900;color:#0B1020;line-height:1}
+.gift-emb i{font-style:normal;font-size:8.5px;font-weight:800;opacity:.72}
+.gift-emb .cur{filter:drop-shadow(0 1px 1px rgba(0,0,0,.28))}
+.gift-emb-lg .ge-frame{min-width:32px;height:23px;border-radius:7px}
+.gift-emb-lg .ge-frame b{font-size:13px}
+.gift-emb-lg{padding:4px 9px 4px 6px}
+.gift-emb-lg i{font-size:9.5px}
+.sum-pkg-cur{display:inline-flex;align-items:center;gap:5px}
+.pkg .pkg-amount{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+.pkg .pkg-amount .cur{margin-top:-1px}
+.gift-emb{position:static;display:none;align-self:center;margin:2px 0 0}
+.pkg.is-active .gift-emb{display:inline-flex}
+/* ---------- قسم مواقعنا + عنوان طرق الدفع ---------- */
+.pay-title{display:block;font-size:11px;font-weight:800;color:var(--dim);margin-bottom:6px}
+.foot-bottom{flex-direction:column;align-items:flex-start;gap:8px}
+.foot-band{display:block;padding:14px 0 20px;margin-top:6px;border-top:1px solid var(--line)}
+.fb-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.fb-logo{border-radius:11px;background:rgba(255,255,255,.06);padding:3px;width:38px;height:38px;flex:0 0 auto}
+.fb-title{font-size:14px;font-weight:900;color:var(--white)}
+.fb-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fb-link{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--white);text-decoration:none;min-width:0}
+.fb-link b{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fb-link .ico{width:13px;height:13px;color:var(--dim);margin-inline-start:auto;flex:0 0 auto;transform:rotate(180deg)}
+.fb-link .fb-ic{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;border:0;background:#f3f4f8;flex:0 0 auto}
+.fb-link .fb-ic .fb-svg{width:15px;height:15px;display:block}
+@media(min-width:760px){.fb-list{grid-template-columns:repeat(3,minmax(0,1fr))}.fb-link b{font-size:12.5px}}
+.chat-fab{bottom:82px}
+.foot-band{padding-bottom:10px}
