@@ -385,6 +385,12 @@
       if (!b) return;
       var m = data.methods.filter(function (x) { return x.id === b.getAttribute('data-method'); })[0];
       if (!m) return;
+      if (m.reveal && !m.address) {
+        var u = new URL(location.href);
+        u.searchParams.set('pay', m.id);
+        location.href = u.toString();
+        return;
+      }
       $$('.pay-tab', tabs).forEach(function (x) { x.classList.remove('is-active'); });
       b.classList.add('is-active');
       payBtn.disabled = false;
@@ -585,6 +591,12 @@
       var b = e.target.closest('.pay-tab'); if (!b) return;
       var m = (data.methods || []).filter(function (x) { return x.id === b.getAttribute('data-method'); })[0];
       if (!m) return;
+      if (m.reveal && !m.address) {
+        var u2 = new URL(location.href);
+        u2.searchParams.set('pay', m.id);
+        location.href = u2.toString();
+        return;
+      }
       $$('.pay-tab', adTabs).forEach(function (x) { x.classList.remove('is-active'); });
       b.classList.add('is-active');
       adPay.disabled = false;
