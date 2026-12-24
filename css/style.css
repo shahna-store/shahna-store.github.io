@@ -1748,3 +1748,13 @@ body.drawer-open{overflow:hidden}
   .pkg,.pkg-combo{transition:none}
   .pkg-combo{opacity:1;transform:none}
 }
+
+/* ---------- كروت الأقسام بعلامات حقيقية ---------- */
+.qt-marks{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.qt-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#f3f4f8;flex:0 0 auto}
+.qt-mark .qt-svg{width:19px;height:19px;display:block}
+.qt-mark img{width:20px;height:20px;object-fit:contain;border-radius:5px}
+.st-ic .qt-marks{margin:0;gap:4px}
+.st-ic .qt-mark{width:26px;height:26px;border-radius:8px}
+.st-ic .qt-mark .qt-svg{width:16px;height:16px}
+.st-ic .qt-mark img{width:17px;height:17px}
