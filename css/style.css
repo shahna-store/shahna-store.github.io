@@ -1973,3 +1973,6 @@ body.drawer-open{overflow:hidden}
 .tu-app-mark img,.tu-app-mark .store-ic,.tu-app-mark .brand-box,.tu-app-mark .brand-img,.tu-app-mark .brand-plate{width:40px;height:40px;border-radius:11px}
 .sum-logo-mark{background:transparent;border:0;padding:0;overflow:hidden}
 .sum-logo-mark img,.sum-logo-mark .store-ic,.sum-logo-mark .brand-box,.sum-logo-mark .brand-img,.sum-logo-mark .brand-plate{width:52px;height:52px;border-radius:14px}
+
+/* علامة إنستاباي في الفوتر: نفس صندوق ٢٢×٢٢ بتاع باقي الوسائل */
+.pay-img{display:block;width:18px;height:14px;object-fit:contain}
