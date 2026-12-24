@@ -1761,3 +1761,4 @@ body.drawer-open{overflow:hidden}
 .brand-plate{display:grid;place-items:center;gap:2px;width:56px;height:56px;border-radius:15px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(140deg,rgba(124,92,255,.35),rgba(56,189,248,.22));flex:0 0 auto;text-align:center;padding:2px}
 .brand-plate b{font-size:10px;font-weight:900;line-height:1.1;color:#fff;word-break:break-word}
 .brand-plate small{font-size:7.5px;color:rgba(255,255,255,.75);line-height:1.1;word-break:break-word}
+.brand-box.is-invert .brand-svg,.brand-box.is-invert .brand-svg path{fill:#fff}
