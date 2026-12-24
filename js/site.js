@@ -211,8 +211,8 @@
       var strip = $('#reorderStrip');
       if (!el || !strip) return;
       strip.hidden = false;
-      strip.appendChild(mk('span', 'reorder-t', 'اشحن تاني'));
-      var btn = mk('button', 'reorder-b', el.getAttribute('data-name') + ' · ' + egp(el.getAttribute('data-price')));
+      strip.appendChild(mk('span', 'reorder-t', 'آخر باقة اخترتها هنا'));
+      var btn = mk('button', 'reorder-b', el.getAttribute('data-name') + ' · ' + egp(el.getAttribute('data-price')) + ' — اختارها تاني');
       btn.type = 'button';
       btn.addEventListener('click', function () {
         el.click();
