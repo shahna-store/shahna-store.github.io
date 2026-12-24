@@ -58,6 +58,23 @@
     box.classList.toggle('is-warn', Boolean(warn));
   }
 
+  function waHref() {
+    if (!status || !status.whatsapp || !status.whatsapp.number) return '';
+    var page = String(document.title || '').split('—')[0].trim();
+    var text = 'السلام عليكم، محتاج مساعدة في متجر شحنة' + (page ? '\nبخصوص: ' + page : '');
+    return 'https://wa.me/' + status.whatsapp.number + '?text=' + encodeURIComponent(text);
+  }
+
+  function paintWa() {
+    var btn = $('#waBtn');
+    if (!btn) return;
+    var href = waHref();
+    if (!href) { btn.hidden = true; btn.removeAttribute('href'); return; }
+    btn.href = href;
+    btn.hidden = false;
+    btn.textContent = 'كلّمنا على واتساب';
+  }
+
   function supportReady() {
     return Boolean(status && status.telegram && status.telegram.connected);
   }
@@ -78,17 +95,23 @@
     }
     if (!status) { sub.textContent = 'بنجهّز حالة الشات…'; return; }
 
+    paintWa();
     if (tab === 'assistant') {
       sub.textContent = status.assistant.label;
       setStateLine('', false);
       input.disabled = false;
       input.placeholder = 'اسأل عن سعر لعبة أو تطبيق…';
     } else {
-      sub.textContent = status.human.label;
+      sub.textContent = status.human.label || 'خدمة شحنة';
+      var wa = Boolean(status.whatsapp && status.whatsapp.number);
       if (supportReady()) {
         setStateLine(status.telegram.label, false);
         input.disabled = false;
         input.placeholder = 'اكتب رسالتك…';
+      } else if (wa) {
+        setStateLine('الدعم البشري على واتساب — دوس الزرار تحت وافتح محادثة على طول.', false);
+        input.disabled = true;
+        input.placeholder = 'الدعم البشري على واتساب';
       } else {
         setStateLine(status.telegram.label, true);
         input.disabled = true;
@@ -127,7 +150,10 @@
       lines.push('بنجهّز حالة الشات…');
     } else if (supportReady()) {
       lines.push('اكتب رسالتك هنا وهتوصل لفريق المتجر في نفس الشات.');
-      lines.push(status.human.label);
+      if (status.human.label) lines.push(status.human.label);
+    } else if (status.whatsapp && status.whatsapp.number) {
+      lines.push('للدعم البشري كلّمنا على واتساب من الزرار تحت.');
+      if (status.human.label) lines.push(status.human.label);
     } else {
       lines.push('الشات البشري مش متصل دلوقتي — التفاصيل فوق في الشريط.');
     }
@@ -198,7 +224,9 @@
 
   function sendSupport(text) {
     if (!supportReady()) {
-      addMsg('bot', (status && status.telegram && status.telegram.label) || 'الشات البشري مش متصل دلوقتي.');
+      addMsg('bot', (status && status.whatsapp && status.whatsapp.number)
+        ? 'الدعم البشري على واتساب — دوس الزرار اللي فوق.'
+        : ((status && status.telegram && status.telegram.label) || 'الشات البشري مش متصل دلوقتي.'));
       return;
     }
     addMsg('me', text, null, '');

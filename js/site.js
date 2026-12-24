@@ -85,30 +85,6 @@
     }
   }
 
-  /* ---------- currency display toggle (display only; payment stays EGP) ---------- */
-  var curT = $('#curToggle');
-  if (curT) {
-    var rate = Number(curT.getAttribute('data-rate')) || 0;
-    var applyCur = function (c) {
-      var usd = c === 'USD' && rate > 0;
-      $$('.pkg-price[data-egp]').forEach(function (el) {
-        if (!el.getAttribute('data-egp-html')) el.setAttribute('data-egp-html', el.innerHTML);
-        if (!usd) { el.innerHTML = el.getAttribute('data-egp-html'); return; }
-        el.innerHTML = '<b>' + ar((Number(el.getAttribute('data-egp')) / rate).toFixed(2)) + '</b><small>$</small>';
-      });
-      $$('button', curT).forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-cur') === c); });
-      try { localStorage.setItem('shnha-cur', c); } catch (e) {}
-    };
-    curT.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-cur]');
-      if (!b) return;
-      applyCur(b.getAttribute('data-cur'));
-    });
-    var saved = 'EGP';
-    try { saved = localStorage.getItem('shnha-cur') || 'EGP'; } catch (e) {}
-    applyCur(saved);
-  }
-
   /* ---------- copy ---------- */
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-copy]');
@@ -268,6 +244,20 @@
       }
       return setCheck('ok', IC_OK + 'الشكل صحيح.');
     }
+
+    /* لحظة الاختيار: الكارت بيرتفع، واللي جاي مع الشحن بيظهر جوّاه */
+    function showCombo(card) {
+      var text = card.getAttribute('data-combo') || '';
+      var old = card.querySelector('.pkg-combo');
+      if (old) old.remove();
+      if (!text) return;
+      var line = document.createElement('span');
+      line.className = 'pkg-combo';
+      line.textContent = text;
+      card.appendChild(line);
+      requestAnimationFrame(function () { line.classList.add('is-in'); });
+    }
+
     pkgGrid.addEventListener('click', function (e) {
       var b = e.target.closest('.pkg'); if (!b) return;
       $$('.pkg', pkgGrid).forEach(function (x) { x.classList.remove('is-active'); });
@@ -282,8 +272,9 @@
           giftRow.hidden = false;
         } else { giftRow.hidden = true; }
       }
+      showCombo(b);
       buyBtn.disabled = false;
-      buyBtn.textContent = (data.product.kind === 'ai' ? 'اطلب الخدمة · ' : data.product.kind === 'sub' ? 'اشترك الآن · ' : 'اشحن الآن فوراً · ') + egp(picked.price);
+      buyBtn.textContent = (data.product.kind === 'ai' ? 'اطلب الخدمة · ' : data.product.kind === 'sub' ? 'اشترك الآن · ' : 'اشحن الآن · ') + egp(picked.price);
       updateBar(b);
       rememberPick(b);
     });
@@ -601,8 +592,8 @@
       b.classList.add('is-active');
       adPay.disabled = false;
       var addr = $('#payAddress'), cp = $('#copyAddr'), hint = $('#addrHint'), paid = $('#adPaidTo'), cm = $('#chosenMethod');
-      if (addr) addr.value = m.address;
-      if (paid) paid.value = m.address;
+      if (addr) { addr.value = m.address; addr.setAttribute('aria-label', m.label || 'عنوان التحويل'); }
+      if (paid) { paid.value = m.address; paid.setAttribute('aria-label', m.label || 'الرقم المدفوع له'); }
       if (cp) cp.setAttribute('data-copy', m.address);
       if (hint) hint.textContent = m.hint;
       if (cm) cm.textContent = 'حوّل على ' + m.name;
@@ -795,4 +786,48 @@
     box.value = hash;
     run();
   }
+})();
+
+/* ---------- فورم التواصل ---------- */
+(function () {
+  var cf = document.getElementById('contactForm');
+  if (!cf) return;
+  var err = document.getElementById('cfErr');
+  var btn = document.getElementById('cfSend');
+  function show(msg) {
+    if (!err) return;
+    err.textContent = msg;
+    err.hidden = false;
+  }
+  cf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (err) err.hidden = true;
+    var email = (document.getElementById('cfEmail').value || '').trim();
+    var message = (document.getElementById('cfMsg').value || '').trim();
+    var order = (document.getElementById('cfOrder').value || '').trim();
+    var hp = (document.getElementById('cfHp').value || '');
+    if (!email || !message) { show('اكتب بريدك ورسالتك الأول.'); return; }
+    btn.disabled = true;
+    btn.textContent = 'بنبعت…';
+    fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, message: message, order: order, hp: hp })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && res.j && res.j.ok) {
+          cf.innerHTML = '<div class="ok-box"><b>وصلتنا رسالتك ✅</b><p class="muted small">هنرد على ' +
+            email.replace(/[<>&]/g, '') + ' في مواعيد العمل. لو مستعجل، افتح الشات في الموقع.</p></div>';
+          return;
+        }
+        show((res.j && res.j.error) || 'الإرسال ما نجحش. جرّب تاني.');
+        btn.disabled = false;
+        btn.textContent = 'ابعت الرسالة';
+      })
+      .catch(function () {
+        show('في مشكلة في الاتصال. جرّب تاني.');
+        btn.disabled = false;
+        btn.textContent = 'ابعت الرسالة';
+      });
+  });
 })();
