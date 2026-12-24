@@ -73,6 +73,7 @@
       sub.textContent = 'الشات مش متاح دلوقتي';
       setStateLine('مش قادرين نوصل للشات دلوقتي. جرّب تحديث الصفحة بعد شوية.', true);
       input.disabled = true;
+      input.placeholder = 'الشات مش متاح دلوقتي';
       return;
     }
     if (!status) { sub.textContent = 'بنجهّز حالة الشات…'; return; }
@@ -121,7 +122,7 @@
     greeted = true;
     var lines = ['أهلاً بيك في شحنة 👋'];
     if (statusFailed) {
-      lines.push('مش قادرين نوصل للشات دلوقتي. جرّب تحديث الصفحة بعد شوية.');
+      /* التفاصيل فوق في الشريط، مش هنكررها هنا */
     } else if (!status) {
       lines.push('بنجهّز حالة الشات…');
     } else if (supportReady()) {
