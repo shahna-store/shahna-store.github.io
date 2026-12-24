@@ -1762,3 +1762,7 @@ body.drawer-open{overflow:hidden}
 .brand-plate b{font-size:10px;font-weight:900;line-height:1.1;color:#fff;word-break:break-word}
 .brand-plate small{font-size:7.5px;color:rgba(255,255,255,.75);line-height:1.1;word-break:break-word}
 .brand-box.is-invert .brand-svg,.brand-box.is-invert .brand-svg path{fill:#fff}
+/* ---------- كروت منصات الإعلانات ---------- */
+.ad-plat-mark{display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.ad-plat-mark .brand-box{width:46px;height:46px;border-radius:13px}
+.ad-plat-mark .ad-plat-svg{width:24px;height:24px;display:block}
