@@ -175,7 +175,7 @@
       var price = Number(b.getAttribute('data-price'));
       barQty.textContent = b.getAttribute('data-name');
       var gq = Number(b.getAttribute('data-gift') || 0);
-      if (gq > 0) { barGift.textContent = '+ ' + ar(gq) + ' ' + (b.getAttribute('data-giftunit') || '') + ' هدية'; barGift.hidden = false; }
+      if (gq > 0 && data.giftsOn) { barGift.textContent = '+ ' + ar(gq) + ' ' + (b.getAttribute('data-giftunit') || '') + ' هدية'; barGift.hidden = false; }
       else { barGift.hidden = true; }
       tweenNum(barPrice, barShown, price);
       barShown = price;
@@ -265,7 +265,7 @@
       picked = { id: b.getAttribute('data-pkg'), name: b.getAttribute('data-name'), price: Number(b.getAttribute('data-price')) };
       $('#sumPkg').textContent = picked.name;
       $('#sumTotal').textContent = egp(picked.price);
-      var giftRow = $('#sumGiftRow'), giftQty = Number(b.getAttribute('data-gift') || 0);
+      var giftRow = $('#sumGiftRow'), giftQty = data.giftsOn ? Number(b.getAttribute('data-gift') || 0) : 0;
       if (giftRow) {
         if (giftQty > 0) {
           $('#sumGift').textContent = b.getAttribute('data-giftline') || ('+ ' + ar(giftQty));
@@ -350,7 +350,7 @@
 
     function paint(m) {
       chosen = m;
-      if (addrEl) addrEl.value = m.address;
+      if (addrEl) { addrEl.value = m.address; addrEl.setAttribute('aria-label', m.label || 'عنوان التحويل'); }
       var addrRow = $('#addrRow');
       if (addrRow) addrRow.classList.toggle('is-long', m.id === 'card');
       var cp = $('#copyAddr');
