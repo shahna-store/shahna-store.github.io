@@ -1783,3 +1783,19 @@ body.drawer-open{overflow:hidden}
 .tile-art-gc .tile-gift{position:static;inset:auto;box-shadow:none;font-size:9px;padding:1px 6px;gap:2px}
 @media(min-width:760px){.gc-mark{width:28px;height:28px;border-radius:9px}.gc-mark .gc-svg{width:19px;height:19px}.gc-val b{font-size:16px}}
 .ad-plat-mark .ad-plat-svg{width:24px;height:24px;display:block}
+/* --- blog additions: inline figures + FAQ (add to /css/style.css) --- */
+.post-content ul{margin:0 0 12px;padding-inline-start:18px}
+.post-content li{font-size:13.5px;line-height:1.85;color:rgba(255,255,255,.86);margin:0 0 6px}
+.post-content li b{color:#fff}
+.post-figure{margin:16px 0;display:flex;flex-direction:column;gap:6px}
+.post-figure img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.post-figure figcaption{font-size:11.5px;color:var(--dim);line-height:1.7}
+.post-faq{margin:14px 0 6px;display:flex;flex-direction:column;gap:8px}
+.post-faq .qa{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.025)}
+.post-faq .qa b{display:block;font-size:13px;margin-bottom:4px;color:#fff}
+.post-faq .qa p{font-size:12.5px;margin:0;color:rgba(255,255,255,.8);line-height:1.8}
+.post-faq .qa p a{color:#7DE8F7}
+.post-table table{border-radius:12px;overflow:hidden}
+.post-table tbody tr:nth-child(odd){background:rgba(255,255,255,.028)}
+.post-table td b{font-size:13.5px;color:#fff}
+.post-table th{padding-top:2px}
