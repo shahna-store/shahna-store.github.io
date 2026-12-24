@@ -13,8 +13,18 @@
   try { data = JSON.parse($('#page-data').textContent || '{}'); } catch (e) {}
 
   /* ---------- mobile menu / search ---------- */
-  var menuBtn = $('#menuBtn'), menu = $('#mobileMenu');
-  if (menuBtn && menu) menuBtn.addEventListener('click', function () { menu.hidden = !menu.hidden; });
+  var menuBtn = $('#menuBtn'), drawer = $('#drawerWrap');
+  function closeDrawer() { if (!drawer) return; drawer.hidden = true; document.body.classList.remove('drawer-open'); }
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener('click', function () {
+      drawer.hidden = false;
+      document.body.classList.add('drawer-open');
+    });
+    drawer.addEventListener('click', function (e) {
+      if (e.target.closest('[data-drawer-close]')) closeDrawer();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+  }
   var searchBtn = $('#searchBtn');
   if (searchBtn) searchBtn.addEventListener('click', function () {
     var f = $('#siteSearch');

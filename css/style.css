@@ -1567,12 +1567,12 @@ small,.muted,.hint,.note{font-size:var(--t-meta);color:var(--ink-3);line-height:
 /* ---------- الصفحة الرئيسية: أقسام واضحة ---------- */
 .home-secs{margin:16px 0 4px}
 .sec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.sec-tile{display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);min-height:64px}
-.sec-tile .st-ic{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;background:var(--p-14);color:var(--purple)}
-.sec-tile .st-ic .ico{width:19px;height:19px}
-.sec-tile .st-txt{min-width:0}
-.sec-tile b{display:block;font-size:13.5px;font-weight:800;color:var(--white);line-height:1.3}
-.sec-tile small{display:block;font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.sec-tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);min-height:118px}
+.sec-tile:active{border-color:var(--p-35);background:var(--p-08)}
+.sec-tile .st-ic{width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;background:var(--p-14);color:var(--purple)}
+.sec-tile .st-ic .ico{width:20px;height:20px}
+.sec-tile b{display:block;font-size:14px;font-weight:800;color:var(--white);line-height:1.3;margin-top:auto}
+.sec-tile small{display:block;font-size:10.5px;color:var(--muted);line-height:1.5}
 .home-apps{margin-top:16px}
 .home-apps .sec-head a{display:inline-flex;align-items:center;gap:4px}
 .home-apps .sec-head a .ico{width:13px;height:13px}
@@ -1619,3 +1619,39 @@ small,.muted,.hint,.note{font-size:var(--t-meta);color:var(--ink-3);line-height:
 
 /* زر الأسئلة في الهيدر: على الموبايل الشريط زحمة، فالمدخل من القائمة والفوتر */
 @media(max-width:759px){.topbar .faq-top{display:none}}
+
+/* ---------- شرايط الثقة + شريط الأكثر شحنًا + درج الأقسام ---------- */
+.hero-trust{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.hero-trust span{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 9px}
+.hero-trust .ico{width:12px;height:12px;color:var(--green)}
+
+.home-rail{margin:14px 0 2px}
+.rail{display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x proximity;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail-tile{flex:0 0 78px;scroll-snap-align:start;text-align:center;display:block}
+.rt-logo{display:grid;place-items:center;width:66px;height:66px;margin:0 auto;border-radius:18px;background:var(--card2);border:1px solid var(--line3);overflow:hidden}
+.rt-logo img{width:56px;height:56px;border-radius:14px;object-fit:contain}
+.rail-tile b{display:block;margin-top:6px;font-size:10.5px;font-weight:800;color:#cfc9e8;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail-all .rt-all{color:var(--gold);background:rgba(243,201,105,.10);border-color:rgba(243,201,105,.35)}
+.rail-all .rt-all .ico{width:24px;height:24px}
+
+.drawer-wrap{position:fixed;inset:0;z-index:120}
+.drawer-bg{position:absolute;inset:0;background:rgba(4,2,12,.62)}
+.drawer{position:absolute;top:0;bottom:0;right:0;width:min(86vw,360px);background:var(--bg);border-inline-start:1px solid var(--line2);box-shadow:-18px 0 40px rgba(0,0,0,.5);display:flex;flex-direction:column;animation:drawerIn .22s ease-out}
+@keyframes drawerIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.drawer-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.drawer-h b{font-size:15px}
+.drawer-body{overflow-y:auto;padding:8px 16px 28px}
+.dr-sec{padding:12px 0;border-bottom:1px solid var(--line)}
+.dr-sec:last-child{border-bottom:0}
+.dr-title{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:#fff}
+.dr-title span{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--card2);border:1px solid var(--line3);border-radius:999px;padding:1px 7px}
+.dr-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dr-links a{font-size:11.5px;color:#cfc9e8;background:var(--card2);border:1px solid var(--line3);border-radius:9px;padding:5px 9px}
+body.drawer-open{overflow:hidden}
+
+/* سطر الدفع في كروت التطبيقات: سطر واحد */
+.app-tile-cta{white-space:nowrap;font-size:9.5px}
+.hero-trust{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.hero-trust::-webkit-scrollbar{display:none}
+.hero-trust span{flex:0 0 auto}
