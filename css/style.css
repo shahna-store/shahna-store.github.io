@@ -1967,3 +1967,9 @@ body.drawer-open{overflow:hidden}
 .ad-inline-form{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
 .ad-inline-form .ad-input{flex:1;min-width:120px}
 .ad-inline-form .ad-btn{flex:0 0 auto}
+
+/* علامة الخدمة في هيدر صفحة المنتج وفي ملخص الدفع: نفس مقاس الكارت */
+.tu-app-mark{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px}
+.tu-app-mark img,.tu-app-mark .store-ic,.tu-app-mark .brand-box,.tu-app-mark .brand-img,.tu-app-mark .brand-plate{width:40px;height:40px;border-radius:11px}
+.sum-logo-mark{background:transparent;border:0;padding:0;overflow:hidden}
+.sum-logo-mark img,.sum-logo-mark .store-ic,.sum-logo-mark .brand-box,.sum-logo-mark .brand-img,.sum-logo-mark .brand-plate{width:52px;height:52px;border-radius:14px}
