@@ -19,8 +19,8 @@
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="شحنة SHAHNA — شحن ألعاب وتطبيقات وتحويل أرصدة">
 <meta property="og:description" content="شحنة: شحن ألعاب وتطبيقات وتطبيقات صوتية وتحويل أرصدة. الأسعار ظاهرة قبل الدفع، والتحويل يدوي والشحن بعد مراجعة الإيصال.">
-<meta property="og:url" content="http://127.0.0.1:4173/">
-<meta property="og:image" content="http://127.0.0.1:4173/img/og-image.png">
+<meta property="og:url" content="https://shahna-store.github.io/">
+<meta property="og:image" content="https://shahna-store.github.io/img/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="شحنة SHAHNA — شحن ألعاب وتطبيقات وتحويل أرصدة">
 <meta name="twitter:description" content="شحنة: شحن ألعاب وتطبيقات وتطبيقات صوتية وتحويل أرصدة. الأسعار ظاهرة قبل الدفع، والتحويل يدوي والشحن بعد مراجعة الإيصال.">
-<meta name="twitter:image" content="http://127.0.0.1:4173/img/og-image.png">
+<meta name="twitter:image" content="https://shahna-store.github.io/img/og-image.png">
 <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="">
@@ -45,12 +45,13 @@
         <button type="button" data-cur="USD">$ USD</button>
         <button type="button" data-cur="EGP">EGP</button>
       </div>
+      <a class="icon-btn faq-top" href="/faq" aria-label="الأسئلة الشائعة"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.1 1-1.1 1.8v.3"/><path d="M12 17.2h.01"/></svg></a>
       <a class="icon-btn" href="/account" aria-label="حسابي"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/></svg></a>
       <a class="icon-btn" href="/orders" aria-label="طلباتي والتنبيهات"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15.5V11a6 6 0 1 0-12 0v4.5L4.5 18h15L18 15.5Z"/><path d="M10 21h4"/></svg></a>
       <button class="icon-btn" id="menuBtn" aria-label="القائمة"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
-  <div class="mobile-menu" id="mobileMenu" hidden><a href="/" class="is-active">الرئيسية</a><a href="/games" class="">الألعاب</a><a href="/voice" class="">صوتي</a><a href="/exchange" class="">التبادل</a><a href="/account" class="">حسابي</a><a href="/ads" class="">إعلانات ممولة</a><a href="/ai" class="">خدمات AI</a><a href="/subs" class="">اشتراكات</a><a href="/voice">تطبيقات صوتية</a><a href="/web">مواقع</a><a href="/categories">كل الفئات</a><a href="/ads">إعلانات ممولة</a><a href="/ai">خدمات الذكاء الاصطناعي</a><a href="/subs">الاشتراكات</a></div>
+  <div class="mobile-menu" id="mobileMenu" hidden><a href="/" class="is-active">الرئيسية</a><a href="/games" class="">الألعاب</a><a href="/voice" class="">صوتي</a><a href="/exchange" class="">التبادل</a><a href="/account" class="">حسابي</a><a href="/ads" class="">إعلانات ممولة</a><a href="/ai" class="">خدمات AI</a><a href="/subs" class="">اشتراكات</a><a href="/voice">تطبيقات صوتية</a><a href="/web">مواقع</a><a href="/categories">كل الفئات</a><a href="/faq">الأسئلة الشائعة</a><a href="/ads">إعلانات ممولة</a><a href="/ai">خدمات الذكاء الاصطناعي</a><a href="/subs">الاشتراكات</a></div>
 </header>
 <main class="wrap page">
 
@@ -62,22 +63,30 @@
 
     <section class="hero-b">
       <span class="hero-b-glow" aria-hidden="true"></span>
-      <h1>شحنة — شحن فوري وآمن بالـ ID</h1>
-      <p>تسليم فوري في ثوانٍ</p>
+      <h1>شحنة — شحن ألعاب وتطبيقات وبطاقات</h1>
+      <p>بالآي دي · السعر ظاهر قبل الدفع · الشحن بعد مراجعة الإيصال</p>
     </section>
 
     <div class="reorder-home" id="reorderHome" hidden></div>
 
-    <nav class="cat-chips" aria-label="الأقسام">
-      <a class="chip is-on" href="/">الكل</a>
-      <a class="chip" href="/voice">تطبيقات لايف</a>
-      <a class="chip" href="/games">ألعاب</a>
-      <a class="chip" href="/web">مواقع ويب</a>
-      <a class="chip" href="/cards">بطاقات وأرصدة</a>
-    </nav>
   </div>
 
-  <section class="app-grid" id="appGrid"><a class="app-tile" href="/voice/yalla" data-search="يلا لايف Yalla Live يلا لايف يلا yalla yalla live ذهب gold voice">
+  <section class="home-secs" aria-label="أقسام المتجر">
+    <div class="sec-head"><h2>الأقسام</h2><p>كل حاجة بتتشحن بالآي دي</p></div>
+    <div class="sec-grid">
+      <a class="sec-tile" href="/games"><span class="st-ic"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7 10.5v3M5.5 12h3M15.5 11.5h.01M18 13.5h.01"/></svg></span><span class="st-txt"><b>الألعاب</b><small>ببجي · فري فاير · كول أوف ديوتي</small></span></a>
+      <a class="sec-tile" href="/voice"><span class="st-ic"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span class="st-txt"><b>تطبيقات صوتية</b><small>يلا · بيجو · تيك توك</small></span></a>
+      <a class="sec-tile" href="/web"><span class="st-ic"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5.5h3"/></svg></span><span class="st-txt"><b>مواقع ويب</b><small>تانجو · كو ميت · أزار</small></span></a>
+      <a class="sec-tile" href="/cards"><span class="st-ic"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span class="st-txt"><b>بطاقات وأرصدة</b><small>ستيم · بلايستيشن · نتفليكس</small></span></a>
+      <a class="sec-tile" href="/subs"><span class="st-ic"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H11l9 9-6.5 6.5-9-9z"/><circle cx="8" cy="8" r="1.2"/></svg></span><span class="st-txt"><b>الاشتراكات</b><small>نتفليكس · شاهد · كانفا</small></span></a>
+      <a class="sec-tile" href="/ai"><span class="st-ic"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/></svg></span><span class="st-txt"><b>خدمات AI</b><small>صور · فيديو · لوجو · CV</small></span></a>
+      <a class="sec-tile" href="/exchange"><span class="st-ic"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/><path d="M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg></span><span class="st-txt"><b>تحويل أرصدة</b><small>بايونير · باي بال · باينانس · USDT</small></span></a>
+    </div>
+  </section>
+
+  <section class="home-apps">
+    <div class="sec-head"><h2>الأكثر طلبًا</h2><p>باقات جاهزة والسعر ظاهر</p><a href="/categories">كل الفئات <svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a></div>
+    <div class="app-grid" id="appGrid"><a class="app-tile" href="/voice/yalla" data-search="يلا لايف Yalla Live يلا لايف يلا yalla yalla live ذهب gold voice">
     <span class="app-tile-art">
       <img class="app-tile-img" src="/img/logos/sm/yalla.webp" alt="يلا لايف" loading="lazy" decoding="async" width="52" height="52">
     </span>
@@ -203,7 +212,8 @@
     <b class="app-tile-name">ميجو لايف</b>
     <small class="app-tile-giftline">+‏١٠٠٠ هدية</small>
     <small class="app-tile-cta">شحن فوري <svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13h5l-1 9 8-11h-5l1-9Z"/></svg></small>
-  </a></section>
+  </a></div>
+  </section>
 
   <div class="empty-state" id="searchEmpty" hidden>
     <span class="empty-ic"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
@@ -216,6 +226,11 @@
     <div class="trust-item"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13h5l-1 9 8-11h-5l1-9Z"/></svg><span>شحن فوري بعد تأكيد الدفع</span></div>
     <div class="trust-item"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>لو الشحن فشل — بنشحنه تاني بدل الفلوس</span></div>
     <a class="trust-item" href="/contact"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/><path d="M20 20v.5a2.5 2.5 0 0 1-2.5 2.5H13"/></svg><span>دعم على الشات في وقت العمل</span></a>
+  </section>
+
+  <section class="home-help">
+    <a class="help-tile" href="/faq"><span class="ht-ic"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.1 1-1.1 1.8v.3"/><path d="M12 17.2h.01"/></svg></span><span><b>الأسئلة الشائعة</b><small>الدفع، التوقيت، والاسترجاع</small></span><svg class="ico ht-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a>
+    <a class="help-tile" href="/faq#pay"><span class="ht-ic"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><span><b>طرق الدفع</b><small>فودافون · اتصالات · إنستاباي · فيزا</small></span><svg class="ico ht-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a>
   </section>
   <div class="spacer"></div>
 </main>
@@ -231,7 +246,7 @@
     </div>
     <div class="foot-col">
       <b class="foot-title">المتجر</b>
-      <div class="foot-links"><a href="/offers">العروض</a><a href="/blog">المدونة</a><a href="/about">من نحن</a><a href="/contact">تواصل معنا</a><a href="#">الإدارة</a></div>
+      <div class="foot-links"><a href="/offers">العروض</a><a href="/blog">المدونة</a><a href="/faq">الأسئلة الشائعة</a><a href="/about">من نحن</a><a href="/contact">تواصل معنا</a><a href="#">الإدارة</a></div>
     </div>
   </div>
   <div class="wrap foot-bottom">

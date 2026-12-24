@@ -732,3 +732,45 @@
     });
   }
 })();
+
+/* ---------- بحث الأسئلة الشائعة ---------- */
+(function () {
+  var box = document.getElementById('faqSearch');
+  var body = document.getElementById('faqBody');
+  if (!box || !body) return;
+  var empty = document.getElementById('faqEmpty');
+  var items = [].slice.call(body.querySelectorAll('[data-faq]'));
+  var secs = [].slice.call(body.querySelectorAll('[data-faq-group]'));
+  function norm(t) {
+    return String(t || '').toLowerCase()
+      .replace(/[\u064B-\u0652\u0670]/g, '')
+      .replace(/[\u0622\u0623\u0625]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  var hay = items.map(function (it) { return norm(it.textContent); });
+  function run() {
+    var q = norm(box.value);
+    var shown = 0;
+    items.forEach(function (it, i) {
+      var hit = !q || hay[i].indexOf(q) > -1;
+      it.hidden = !hit;
+      if (hit) shown++;
+      if (q && hit) it.open = true;
+      if (!q) it.open = false;
+    });
+    secs.forEach(function (s) {
+      var any = [].slice.call(s.querySelectorAll('[data-faq]')).some(function (it) { return !it.hidden; });
+      s.hidden = !any;
+    });
+    if (empty) empty.hidden = shown > 0;
+  }
+  box.addEventListener('input', run);
+  var hash = (location.hash || '').replace('#', '');
+  if (hash && hash !== 'pay') {
+    box.value = hash;
+    run();
+  }
+})();

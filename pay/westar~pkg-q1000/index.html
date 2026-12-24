@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<title>إتمام الدفع — وي ستار — شحنة SHAHNA</title>
+<meta name="description" content="شحنة: شحن ألعاب وتطبيقات وتطبيقات صوتية وتحويل أرصدة. الأسعار ظاهرة قبل الدفع، والتحويل يدوي والشحن بعد مراجعة الإيصال.">
+<link rel="icon" href="/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="شحنة — SHAHNA">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="إتمام الدفع — وي ستار — شحنة SHAHNA">
+<meta property="og:description" content="شحنة: شحن ألعاب وتطبيقات وتطبيقات صوتية وتحويل أرصدة. الأسعار ظاهرة قبل الدفع، والتحويل يدوي والشحن بعد مراجعة الإيصال.">
+<meta property="og:url" content="https://shahna-store.github.io/pay/westar">
+<meta property="og:image" content="https://shahna-store.github.io/img/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="شحنة SHAHNA — شحن ألعاب وتطبيقات وتحويل أرصدة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="إتمام الدفع — وي ستار — شحنة SHAHNA">
+<meta name="twitter:description" content="شحنة: شحن ألعاب وتطبيقات وتطبيقات صوتية وتحويل أرصدة. الأسعار ظاهرة قبل الدفع، والتحويل يدوي والشحن بعد مراجعة الإيصال.">
+<meta name="twitter:image" content="https://shahna-store.github.io/img/og-image.png">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="has-cta">
+<div class="glow glow-a"></div><div class="glow glow-b"></div>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/img/mark-84.png" width="40" height="40" alt="" decoding="async">
+      <span class="brand-txt"><b>شحنة</b><small>SHAHNA</small></span>
+    </a>
+    <nav class="topnav"><a href="/" class="">الرئيسية</a><a href="/games" class="">الألعاب</a><a href="/voice" class="">صوتي</a><a href="/exchange" class="">التبادل</a><a href="/account" class="">حسابي</a><a href="/ads" class="">إعلانات ممولة</a><a href="/ai" class="">خدمات AI</a><a href="/subs" class="">اشتراكات</a></nav>
+    <div class="topbar-actions">
+      <div class="cur-toggle" id="curToggle" data-rate="54" role="group" aria-label="العملة">
+        <button type="button" data-cur="USD">$ USD</button>
+        <button type="button" data-cur="EGP">EGP</button>
+      </div>
+      <a class="icon-btn faq-top" href="/faq" aria-label="الأسئلة الشائعة"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.1 1-1.1 1.8v.3"/><path d="M12 17.2h.01"/></svg></a>
+      <a class="icon-btn" href="/account" aria-label="حسابي"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/></svg></a>
+      <a class="icon-btn" href="/orders" aria-label="طلباتي والتنبيهات"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15.5V11a6 6 0 1 0-12 0v4.5L4.5 18h15L18 15.5Z"/><path d="M10 21h4"/></svg></a>
+      <button class="icon-btn" id="menuBtn" aria-label="القائمة"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden><a href="/" class="">الرئيسية</a><a href="/games" class="">الألعاب</a><a href="/voice" class="">صوتي</a><a href="/exchange" class="">التبادل</a><a href="/account" class="">حسابي</a><a href="/ads" class="">إعلانات ممولة</a><a href="/ai" class="">خدمات AI</a><a href="/subs" class="">اشتراكات</a><a href="/voice">تطبيقات صوتية</a><a href="/web">مواقع</a><a href="/categories">كل الفئات</a><a href="/faq">الأسئلة الشائعة</a><a href="/ads">إعلانات ممولة</a><a href="/ai">خدمات الذكاء الاصطناعي</a><a href="/subs">الاشتراكات</a></div>
+</header>
+<main class="wrap page pay-2026">
+
+  <div class="page-head tight">
+    <a class="back" href="/voice/westar"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg><span>رجوع للباقات</span></a>
+    <h1>إتمام الدفع - شحنة</h1>
+    <p class="muted">الخطوة الأخيرة: حوّل المبلغ وارفع صورة التحويل.</p>
+  </div>
+
+  <div class="steps-bar"><span class="sb done"><i><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></i>الباقة</span><em class="sb-line"></em><span class="sb done"><i><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></i>الآي دي</span><em class="sb-line"></em><span class="sb now"><i>٣</i>الدفع</span></div>
+  <section class="card sum-card" id="sumCard">
+    <b class="card-t">ملخص طلب شحنة</b>
+    <div class="sum-prod">
+      <span class="sum-logo" style="--accent:#06B6D4">WeStar</span>
+      <div>
+        <b>وي ستار</b>
+        <small>١٬٠٠٠ كوينز</small>
+        <span class="pill pill-neon sm"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13h5l-1 9 8-11h-5l1-9Z"/></svg> ١٬٠٠٠ كوينز</span>
+      </div>
+      <em class="sum-price">⁨‏٥٢٣⁩ ج</em>
+    </div>
+    
+    <div class="sum-rows" id="sumRows"><div class="sum-row gift"><span>هدية الباقة</span><b>+ ‏١٧٠ كوينز</b></div></div>
+    <div class="sum-row total"><span>الإجمالي</span><b id="sumTotal">⁨‏٥٢٣⁩ ج</b></div>
+    
+    
+    <p class="hint" id="quoteHint"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></svg> عروض أول طلب وعيد الميلاد بتتحسب بعد ما تكتب رقم موبايلك تحت.</p>
+  </section>
+
+  <div class="banner info" id="freeBanner" hidden><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2.5"/><path d="M3.5 13.5h17M12 9v11.5M12 9C10.5 5.5 5 5.5 6 8.2c.6 1.6 4.2 1.3 6 .8Zm0 0c1.5-3.5 7-3.5 6-.8-.6 1.6-4.2 1.3-6 .8Z"/></svg> <span><b>الطلب مجاني</b> — مفيش تحويل ولا إيصال مطلوب. اكتب بياناتك وأكد الطلب.</span></div>
+  <section class="card sheet no-method">
+        <div class="sheet-head">
+      <h2>اختار وسيلة الدفع</h2>
+      <div class="pay-tabs" id="payTabs" style="display:grid;grid-template-columns:1fr;gap:8px">
+        <button type="button" class="pay-tab is-off" data-method="vodafone" disabled style="display:flex;align-items:center;gap:10px;width:100%"><img class="pt-logo" src="/img/pay/vodafone.png" alt="" width="44" height="32" loading="lazy" decoding="async"><span class="pt-txt"><b>فودافون كاش</b><small>محفظة فودافون</small></span><span class="pt-state">قيد التفعيل</span></button><button type="button" class="pay-tab is-off" data-method="etisalat" disabled style="display:flex;align-items:center;gap:10px;width:100%"><img class="pt-logo" src="/img/pay/etisalat.png" alt="" width="44" height="32" loading="lazy" decoding="async"><span class="pt-txt"><b>اتصالات كاش</b><small>محفظة اتصالات</small></span><span class="pt-state">قيد التفعيل</span></button><button type="button" class="pay-tab is-off" data-method="card" disabled style="display:flex;align-items:center;gap:10px;width:100%"><img class="pt-logo" src="/img/pay/card.png" alt="" width="44" height="32" loading="lazy" decoding="async"><span class="pt-txt"><b>فيزا كارد</b><small>تحويل يدوي على رقم الكارت</small></span><span class="pt-state">قيد التفعيل</span></button><button type="button" class="pay-tab is-off" data-method="instapay" disabled style="display:flex;align-items:center;gap:10px;width:100%"><img class="pt-logo" src="/img/pay/instapay.png" alt="" width="44" height="32" loading="lazy" decoding="async"><span class="pt-txt"><b>إنستاباي</b><small>InstaPay</small></span><span class="pt-state">قيد التفعيل</span></button>
+      </div>
+    </div>
+
+    
+    <div id="paySteps" hidden>
+
+    <div class="sheet-step">
+      <b class="sn">١</b>
+      <div class="sx"><b id="chosenMethod">مفيش وسيلة تحويل مفعّلة</b><small id="chosenSub">حوّل المبلغ بالظبط على العنوان اللي هيوصلك</small></div>
+      <span class="ok-tick"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+    </div>
+
+    <div class="sheet-step">
+      <b class="sn">٢</b>
+      <div class="sx wide">
+        <div class="amount-line"><span>حوّل</span><b class="amount-big" id="amountBig">⁨‏٥٢٣⁩ ج</b></div>
+        <div class="card-off" id="noMethod">
+        <b>التحويل مش مفعّل دلوقتي</b>
+        <p class="muted small">صاحب المتجر لسه ما ظبّطش عنوان تحويل. مفيش أرقام تجريبية بتتعرض ومفيش حاجة بتتبعت — كلّمنا في الشات ونكمّل معاك.</p>
+      </div>
+      </div>
+    </div>
+
+    <div class="sheet-step">
+      <b class="sn">٣</b>
+      <div class="sx wide">
+        <b>ارفع سكرين شوت التحويل هنا</b>
+        <input type="file" accept="image/png,image/jpeg,image/webp" id="receiptInput" hidden>
+        <button class="upload-drop" type="button" id="pickReceipt">
+          <span class="up-ic"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 16v3.5h16V16"/></svg></span>
+          <b>اضغط لرفع الصورة</b>
+          <small>PNG أو JPG — أقصى حجم ‏٥ ميجا</small>
+        </button>
+        <div id="receiptPreview" class="preview"></div>
+      </div>
+    </div>
+    </div>
+
+    <div class="sheet-step" hidden>
+      <b class="sn">٤</b>
+      <div class="sx wide">
+        <b>اسمك على التحويل</b>
+        <input class="input" id="payName" placeholder="مثال: أحمد محمد" autocomplete="name">
+        <b class="mt">رقم موبايلك</b>
+        <input class="input" id="payPhone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel">
+        <b class="mt">عيد ميلادك (اختياري — عشان هدية عيد الميلاد)</b>
+        <input class="input" id="payBirthday" inputmode="numeric" placeholder="يوم/شهر/سنة — مثال ١١/١١/١٩٩٣" autocomplete="bday">
+        <b class="mt">كود صاحبك (اختياري)</b>
+        <input class="input" id="payRef" placeholder="SH1234" autocomplete="off">
+        <p class="hint"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></svg> كودك إنت = SH + آخر ٤ أرقام من موبايلك. لو صاحبك شحن قبلك، اكتب كوده وهتاخدوا الاتنين هدية.</p>
+      </div>
+    </div>
+
+
+    <div class="modal-notice" id="payNotice" hidden></div>
+    <div class="modal-err" id="payErr" hidden></div>
+    <div class="banner info" id="noMethodNote"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></svg> <span><b>الدفع لسه مش مفعّل.</b> المحافظ وإنستاباي محتاجين رقم/عنوان تحويل، والفيزا محتاجة رقم الكارت واسم صاحبه — كلهم لسه مش متظبّطين، ومفيش أي مبلغ بيتخصم. كلّم الدعم على الواتساب ونكمّل الطلب معاك.</span></div>
+    <div class="gold-trust"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13h5l-1 9 8-11h-5l1-9Z"/></svg> <span>تسليم فوري خلال ثوانٍ</span> <i>•</i> <svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg> <span>آمن ١٠٠٪</span></div>
+    <button class="btn btn-gold btn-block btn-lg" id="payBtn" disabled><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg> الدفع قيد التفعيل</button>
+    <button class="btn btn-wa btn-block" type="button" disabled><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/><path d="M20 20v.5a2.5 2.5 0 0 1-2.5 2.5H13"/></svg> الدعم الفني — قيد التفعيل</button>
+    <p class="note center"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></svg> بنراجع التحويل الأول، والشحن بيتم بعد التأكيد — مفيش شحن أوتوماتيك.</p>
+    <div class="ssl-row"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg> <span>بنراجع إيصال التحويل قبل الشحن — مفيش بوابة دفع أوتوماتيك</span></div>
+  </section>
+  <div class="spacer"></div>
+</main>
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div class="foot-col">
+      <div class="foot-brand"><img src="/img/mark-60.png" width="30" height="30" alt="" loading="lazy" decoding="async"> شحنة</div>
+      <p class="foot-note">شحن ألعاب وتطبيقات وتحويل أرصدة.</p>
+    </div>
+    <div class="foot-col">
+      <b class="foot-title">الخدمات</b>
+      <div class="foot-links"><a href="/games">الألعاب</a><a href="/cards">بطاقات وأرصدة</a><a href="/voice">تطبيقات صوتية</a><a href="/ads">إعلانات ممولة</a><a href="/ai">خدمات AI</a><a href="/subs">اشتراكات</a><a href="/exchange">تحويل أرصدة</a></div>
+    </div>
+    <div class="foot-col">
+      <b class="foot-title">المتجر</b>
+      <div class="foot-links"><a href="/offers">العروض</a><a href="/blog">المدونة</a><a href="/faq">الأسئلة الشائعة</a><a href="/about">من نحن</a><a href="/contact">تواصل معنا</a><a href="#">الإدارة</a></div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span class="pay-logos"><b>فودافون كاش</b><b>اتصالات كاش</b><b>فيزا كارد</b><b>إنستاباي</b></span>
+    <span class="muted small">شحنة © ٢٠٢٦ — الأسعار بالجنيه المصري وبتتغيّر مع سعر الدولار.</span>
+  </div>
+</footer>
+
+
+<div class="chat" id="chat" hidden>
+  <div class="chat-head">
+    <div class="chat-title"><b>خدمة شحنة</b><small id="chatSub">بنرد عليك هنا في الموقع</small></div>
+    <button class="icon-btn" id="chatClose" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="chat-tabs">
+    <button class="chat-tab is-active" data-tab="support">خدمة العملاء</button>
+    <button class="chat-tab" data-tab="assistant">المساعد الذكي</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <form class="chat-form" id="chatForm" autocomplete="off">
+    <input id="chatInput" placeholder="اكتب رسالتك…" aria-label="رسالتك">
+    <button class="send-btn" type="submit" aria-label="إرسال"><span>➤</span></button>
+  </form>
+</div>
+<button class="chat-fab" id="chatFab" data-open-chat="support" aria-label="خدمة العملاء"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 1 1-3.2-6.4L21 4l-1 4.2A8 8 0 0 1 21 12Z"/></svg><span class="fab-dot"></span></button>
+
+<div class="modal" id="orderModal" hidden>
+  <div class="modal-card">
+    <h3>بياناتك عشان نوصلك</h3>
+    <p class="muted">الاسم ورقم الموبايل بس، عشان نتأكد من التحويل.</p>
+    <label class="field-label" for="custName">الاسم</label>
+    <input class="input" id="custName" placeholder="اسمك">
+    <label class="field-label" for="custPhone">رقم الموبايل</label>
+    <input class="input" id="custPhone" inputmode="tel" placeholder="01xxxxxxxxx">
+    <div class="modal-sum" id="modalSum"></div>
+    <div class="modal-err" id="modalErr" hidden></div>
+    <button class="btn btn-neon btn-block" id="confirmOrder">تأكيد الطلب</button>
+    <button class="btn-ghost btn-block" id="cancelOrder">رجوع</button>
+  </div>
+</div>
+<script id="page-data" type="application/json">{"mode":"pay","product":{"id":"westar","slug":"westar","name":"وي ستار","field":{"label":"معرّف وي ستار ID","placeholder":"مثال: 5123456789","type":"text"},"category":"voice"},"pkg":{"id":"q1000","name":"١٠٠٠ كوينز","price":523},"target":"","methods":[],"selected":null,"maxMB":5,"free":false,"kind":"","slug":"westar","bundle":null}</script>
+<script src="/js/site.js"></script>
+<script src="/js/widget.js"></script>
+<script src="/preview.js" defer></script></body>
+</html>

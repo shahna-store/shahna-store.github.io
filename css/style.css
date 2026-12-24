@@ -1563,3 +1563,59 @@ small,.muted,.hint,.note{font-size:var(--t-meta);color:var(--ink-3);line-height:
 /* On the order page the receipt is the task. "Recharge again" is navigation,
    so it does not get the primary accent; the page keeps one gold moment at most. */
 .order-page .cta-row .btn-neon{background:rgba(255,255,255,.05);color:var(--ink-1);border:1px solid var(--line-2);box-shadow:none;font-weight:800}
+
+/* ---------- الصفحة الرئيسية: أقسام واضحة ---------- */
+.home-secs{margin:16px 0 4px}
+.sec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sec-tile{display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);min-height:64px}
+.sec-tile .st-ic{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;background:var(--p-14);color:var(--purple)}
+.sec-tile .st-ic .ico{width:19px;height:19px}
+.sec-tile .st-txt{min-width:0}
+.sec-tile b{display:block;font-size:13.5px;font-weight:800;color:var(--white);line-height:1.3}
+.sec-tile small{display:block;font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.home-apps{margin-top:16px}
+.home-apps .sec-head a{display:inline-flex;align-items:center;gap:4px}
+.home-apps .sec-head a .ico{width:13px;height:13px}
+.home-help{display:grid;gap:8px;margin:14px 0 4px}
+.help-tile{display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card)}
+.help-tile .ht-ic{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;background:var(--c-10);color:var(--cyan)}
+.help-tile .ht-ic .ico{width:17px;height:17px}
+.help-tile b{display:block;font-size:13px;font-weight:800}
+.help-tile small{display:block;font-size:10.5px;color:var(--muted)}
+.help-tile .ht-go{width:15px;height:15px;margin-inline-start:auto;color:var(--muted);transform:rotate(180deg)}
+@media(min-width:760px){
+  .sec-grid{grid-template-columns:repeat(4,1fr)}
+  .home-help{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ---------- الأسئلة الشائعة ---------- */
+.faq-pay-card{margin-bottom:12px}
+.faq-pays{display:flex;flex-wrap:wrap;gap:8px}
+.faq-pay-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px 6px 6px;border-radius:11px;background:#fff;color:#141026;font-size:11.5px;font-weight:800;border:1px solid rgba(0,0,0,.06)}
+.faq-pay-chip img{width:34px;height:24px;object-fit:contain;border-radius:5px;background:#fff}
+.faq-note{display:flex;align-items:flex-start;gap:7px;margin:10px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+.faq-note .ico{width:14px;height:14px;flex:0 0 14px;margin-top:2px;color:var(--cyan)}
+.faq-search{margin:12px 0 14px}
+.faq-sec{margin-bottom:14px}
+.faq-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 8px}
+.faq-sec-h h2{font-size:16px;margin:0}
+.faq-sec-h small{font-size:11px;color:var(--muted);text-align:end}
+.faq-list{border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item:last-child{border-bottom:0}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px;font-size:13.5px;font-weight:800;color:var(--white)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::marker{content:''}
+.faq-item summary:focus-visible{outline:2px solid var(--p-55);outline-offset:-2px}
+.faq-x{margin-inline-start:auto;flex:0 0 18px;width:18px;height:18px;display:grid;place-items:center;color:var(--muted);font-size:17px;font-weight:800;line-height:1}
+.faq-x:before{content:'+'}
+.faq-item[open] .faq-x:before{content:'−'}
+.faq-item[open]{background:var(--p-08)}
+.faq-a{padding:0 14px 14px;font-size:12.5px;line-height:1.8;color:var(--muted)}
+.faq-help{margin-top:14px}
+.faq-help b{font-size:14px}
+.faq-help p{margin:4px 0 10px}
+.faq-help-btns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* زر الأسئلة في الهيدر: على الموبايل الشريط زحمة، فالمدخل من القائمة والفوتر */
+@media(max-width:759px){.topbar .faq-top{display:none}}
